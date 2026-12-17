@@ -1,280 +1,598 @@
-
-<!doctype html>
-<html class="no-js" lang="zxx">
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>About Pranesh</title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- <link rel="manifest" href="site.webmanifest"> -->
-    <!-- Place favicon.ico in the root directory -->
-
-    <!-- CSS here -->
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-    <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/themify-icons.css">
-    <link rel="stylesheet" href="css/nice-select.css">
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/gijgo.css">
-    <link rel="stylesheet" href="css/animate.min.css">
-    <link rel="stylesheet" href="css/slick.css">
-    <link rel="stylesheet" href="css/slicknav.css">
-    <link rel="stylesheet" href="css/style.css">
-    <!-- <link rel="stylesheet" href="css/responsive.css"> -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranesh Ulleri</title>
+<meta name="claude:search" content="A personal portfolio website for a quantum computing and post-quantum cryptography enthusiast, engineer and artist, with a 3D particle world that morphs from a Bloch-sphere qubit into a lattice, a wave, a helix and a galaxy as you scroll. Visitors drag a 3D ring gallery of mural, clay, sketch and digital artworks, slide between sketch and inverted versions of drawings, spin a 3D skills sphere, and read a career timeline, projects and publications. Dark night-sky look with vermilion and aurora accents and a serif display face.">
+<meta name="description" content="Pranesh Ulleri — quantum computing enthusiast working on post-quantum cryptography. M.Tech Techno-Entrepreneurship at IIT Hyderabad. Engineer, builder and artist.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0c22;--bg2:#17122f;--ink:#f3eee4;--mute:#aaa3c2;--red:#e2472c;--aur:#45e3c4;--line:#2c2550;--serif:"Instrument Serif",Georgia,serif;--q:#b69cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5.2vw,60px)}
+a{color:inherit}
+section{position:relative;z-index:1;padding:clamp(72px,11vw,140px) clamp(16px,4vw,48px)}
+.wrap{max-width:1240px;margin:0 auto}
+.eb{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--aur);margin:0 0 10px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--aur);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-<body style="background-color: #ededed">
-    <!--[if lte IE 9]>
-            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
-        <![endif]-->
+<style>
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s}
+#bg.on{opacity:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px clamp(16px,4vw,48px);border-bottom:1px solid #ffffff12}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;background:#0f0c22d9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+nav .logo{margin-right:auto;display:block;line-height:0;padding:4px 0}
+nav .logo img{height:40px;width:auto;transition:transform .3s}
+nav .logo:hover img{transform:rotate(-8deg) scale(1.08)}
+nav .links{display:flex;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap;justify-content:flex-end}
+nav .links a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 0}
+nav .links a:hover,nav .links a.on{color:var(--ink)}
+.menu{display:none;position:relative;z-index:2;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:#ffffff0a;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.menu i{display:block;width:20px;height:2px;background:var(--ink);transition:transform .3s}
+nav.open .menu i:first-child{transform:translateY(4px) rotate(45deg)}nav.open .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media(max-width:900px){
+ .menu{display:flex}
+ nav .links{position:fixed;inset:0;z-index:1;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:2px;padding:80px clamp(24px,8vw,64px) 40px;background:#0b0919f7;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+ nav.open .links{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+ nav .links a{font-family:var(--serif);font-size:clamp(36px,9vw,56px);line-height:1.15;color:var(--ink);padding:4px 0}
+ nav .links a.on{color:var(--aur)}
+}
+</style>
+<nav>
+  <a class="logo" href="#top" aria-label="Pranesh Ulleri, home"><img src="logo.png" alt="Pranesh Ulleri logo" width="44" height="40"></a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu"><i></i><i></i></button>
+  <div class="links" id="navlinks">
+    <a href="#about">About</a><a href="#quantum">Quantum</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#art">Art</a><a href="#contact">Contact</a>
+  </div>
+</nav>
 
-        <header>
-            <div class="header-area ">
-                <div id="sticky-header" class="main-header-area">
-                    <div class="container-fluid">
-                        <div class="row align-items-center">
-                            <div class="col-xl-1 col-lg-1">
-                                <!-- <div class="logo">
-                                    <a href="index.html">
-                                        <img src="img/crown3.png" alt="">
-                                    </a>
-                                </div> -->
-                            </div>
-                            <div class="col-xl-12 col-lg-12">
-                                <div class="main-menu  d-none d-lg-block">
-                                    <nav>
-                                        <ul id="navigation">
-                                            <li><a href="about.html">About Me</a></li>
-                                            <li><a href="expertise.html">Expertise</a></li>
-                                            <li><a href="#">Blog <i class="ti-angle-down"></i></a>
-                                                <ul class="submenu">
-                                                    <li><a href="https://praneshulleri.wordpress.com/">Wordpress</a></li>
-                                                    <li><a href="https://medium.com/@ipraneshulleri">Medium</a></li>
-                                                </ul>
-                                            </li>
+<style>
+#top{min-height:100svh;display:flex;align-items:center;padding-top:110px}
+#top .wrap{width:100%}
+#top h1{font-size:clamp(64px,12.5vw,176px);letter-spacing:-.02em;line-height:.9}
+#top h1 i{color:var(--red)}
+@media(max-width:900px){#top{min-height:auto;padding-top:min(54svh,460px);padding-bottom:64px}#top .hint{display:none}}
+#top .lede{font-size:clamp(18px,2vw,22px);max-width:30ch;margin:28px 0 10px;color:var(--ink)}
+#top .role{color:var(--mute);margin:0 0 34px;max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid var(--line);background:#ffffff08;backdrop-filter:blur(6px)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .2s}
+.hint{position:absolute;bottom:26px;left:50%;translate:-50% 0;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint span{width:1px;height:42px;background:linear-gradient(var(--aur),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<section id="top" data-shape="planet">
+  <div class="wrap">
+    <p class="eb">Engineer · Entrepreneur · Artist</p>
+    <h1>Pranesh<br><i>Ulleri</i></h1>
+    <p class="lede">Quantum computing enthusiast, currently working on post-quantum cryptography — the encryption that has to outlast quantum computers.</p>
+    <p class="role">M.Tech in Techno-Entrepreneurship at <b style="color:var(--ink);font-weight:500">IIT Hyderabad</b>. B.Tech in Computer Science and Engineering from Amrita Vishwa Vidyapeetham, two IEEE papers — and an artist.</p>
+    <div class="cta"><a class="btn p" href="#quantum">Why quantum</a><a class="btn" href="#projects">See the projects</a></div>
+  </div>
+  <div class="hint" aria-hidden="true">scroll<span></span></div>
+</section>
 
-                                            <li>
-                                                <a href="index.html" class="active">
-                                                    <img src="img/crown3.png" alt="">
-                                                </a>
-                                            </li>
-                                            <li><a href="#">Certificates <i class="ti-angle-down"></i></a>
-                                                <ul class="submenu">
-                                                     <li><a href="certificate.html">Technical</a></li>
-                                                     <li><a href="extracarricular.html">Extra Carricular</a></li>
-                                                </ul>
-                                            </li>
-                                            <li><a  href="resume.html">resume</a></li>
-                                            <li><a href="socialmedia.html">Social Media</a></li>
-                                        </ul>
-                                    </nav>
-                                </div>
-                            </div>
-                            <!-- <div class="col-xl-3 col-lg-3 d-none d-lg-block">
-                                <div class="Appointment">
-                                    <div class="book_btn d-none d-lg-block">
-                                        <a  href="#">Contact Me</a>
-                                    </div>
-                                </div>
-                            </div> -->
-                            <div class="col-12">
-                                <div class="mobile_menu d-block d-lg-none"></div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </header>
-        <!-- header-end -->
-
-    <!-- bradcam_area  -->
-    <div class="bradcam_area bradcam_bg_1">
-        <div class="container">
-            <div class="row">
-                <div class="col-xl-12">
-                    <div class="bradcam_text text-center">
-                        <h3>About Me</h3>
-                    </div>
-                </div>
-            </div>
+<style>
+#about .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:860px){#about .grid{grid-template-columns:1fr}}
+#about .bio{font-size:18px;max-width:58ch}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;margin-top:32px}
+.figs b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--red)}
+.figs span{font-size:15px;color:var(--mute)}
+.sph{position:relative;height:min(480px,90vw);user-select:none;touch-action:pan-y}
+.sph span{position:absolute;left:50%;top:50%;white-space:nowrap;font-weight:700;font-size:15px;will-change:transform,opacity}
+@media(max-width:600px){.sph span{font-size:13px}.sph{height:min(400px,96vw)}}
+.groups{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;justify-content:center}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.extra h3{font-size:28px;margin-bottom:10px}
+.extra ul{margin:0;padding:0;list-style:none}
+.extra li{padding:8px 0;border-bottom:1px solid #ffffff10;font-size:15px;color:var(--mute)}
+.extra li b{color:var(--ink);font-weight:500}
+.extra a{color:var(--aur)}
+</style>
+<section id="about" data-shape="stars">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="eb">Inspired by everything</p>
+        <h2>Engineer, founder-in-training — and a painter</h2>
+        <p class="bio">I’m drawn to quantum computing and currently working on post-quantum cryptography. I’m doing an M.Tech in Techno-Entrepreneurship at IIT Hyderabad, learning to turn deep tech into companies. Before that I studied computer science at Amrita Vishwa Vidyapeetham, then spent five years in Bahrain keeping a contracting business running — manpower logistics across sites, quotations and invoicing, payroll and IT — while managing a mobile commerce app and freelancing on websites. Off the clock I paint Kerala murals, sculpt in clay and draw people who inspire me.</p>
+        <div class="figs">
+          <div><b>2</b><span>IEEE papers, one project listed by the WHO</span></div>
+          <div><b>5 yrs</b><span>operations &amp; IT in Bahrain</span></div>
+          <div><b>8.38</b><span>B.Tech CGPA, with distinction</span></div>
+          <div><b>19</b><span>original artworks on this site</span></div>
         </div>
+      </div>
+      <div>
+        <div class="sph" id="sph" aria-label="Rotating sphere of skills"></div>
+        <div class="groups" id="groups"></div>
+      </div>
     </div>
-    <!-- /bradcam_area  -->
- 
-    <!-- about_me  -->
-    <div class="about_me">
-        <div class="about_large_title d-none d-lg-block">
-                About
-        </div>
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-xl-6 col-md-6">
-                    <div class="about_e_details">
-                        <h3>Pranesh Ulleri</h3>
-                        <p>
-                          I am a web designer, developer and artist currently living in Bahrain. My interests range from design to innovation.
-                          I am also interested in technology, entrepreneurship. 
-                          Just in case you are into personality test, I'm an ENTJ ;) </p>
-                      <p>I have included some of the quotes of my role models which motivated me, down below  </p>
-                        <div class="download_cv">
-                            <a class="boxed-btn3" href="expertise.html">Check Out Expertise</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-6 col-md-6">
-                    <div class="about_img">
-                        <div class="color_pattern d-none d-lg-block">
-                            <img src="img/about/color_grid.png" alt="">
-                        </div>
-                        <div class="my_Pic">
-                                <img src="img/about.JPG" alt="">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="extra">
+      <div><h3>Certifications</h3><ul>
+        <li><b>Google Certified Associate Cloud Engineer</b>, 2019</li>
+        <li><b>Architecting with Google Compute Engine</b> — Cloud specialization</li>
+        <li><b>Data Engineering on Google Cloud</b> — Cloud specialization</li>
+        <li><b>Introduction to Quantum Computing: Quantum Algorithms and Qiskit</b> — NPTEL, 2026</li>
+      </ul></div>
+      <div><h3>Leadership</h3><ul>
+        <li><b>amFOSS, Amrita</b> — mentor and head of visual media; ran AMA sessions with industry leaders</li>
+        <li><b>Student Social Responsibility, Kollam</b> — waste-management sessions and a sapling drive for school students</li>
+        <li><b>House captain, Al Farook School</b> — led the house to the Sports, Arts and Ever Rolling trophies</li>
+      </ul></div>
     </div>
-    <!--/ about_me  -->
-<div> <p> </p> <p></div>
-   
-    <!-- testimonial_area  -->
-    <div class="testimonial_area ">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="testmonial_active owl-carousel">
-                            <div class="single_carousel">
-                                    <div class="single_testmonial text-center">
-                                            <div class="quote">
-                                                <img src="img/testmonial/quote.svg" alt="">
-                                            </div>
-                                            <p><em>" Don’t compare yourself with anyone in this world…if you do so, you are insulting yourself. "</em> </p>
-                                            <div class="testmonial_author">
+  </div>
+</section>
 
-                                                <h3>~ Bill Gates</h3>
-                                                <span>Visionary</span>
-                                            </div>
-                                        </div>
-                            </div>
-                            <div class="single_carousel">
-                                    <div class="single_testmonial text-center">
-                                            <div class="quote">
-                                                <img src="img/testmonial/quote.svg" alt="">
-                                            </div>
-                                            <p> <em>" You dont need to have a 100-person company to develop that idea "</em></p>
-                                            <div class="testmonial_author">
+<style>
+#quantum .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:44px}
+.q{padding:28px;border-radius:14px;border:1px solid var(--line);background:#130f29cc;backdrop-filter:blur(4px)}
+.q.now{border-color:#b69cff88;background:linear-gradient(160deg,#2a1f5acc,#130f29cc)}
+.q .y{font-size:13px;color:var(--q)}
+.q h3{font-size:clamp(28px,3vw,36px);margin:6px 0 12px}
+.q p{margin:0;color:var(--mute)}
+.q p b{color:var(--ink);font-weight:500}
+#quantum .intro{max-width:62ch;color:var(--mute);font-size:18px;margin:18px 0 0}
+</style>
+<section id="quantum" data-shape="lattice">
+  <div class="wrap">
+    <p class="eb" style="color:var(--q)">Inspired by the quantum</p>
+    <h2>Quantum computers will break today’s encryption. I’m working on what replaces it.</h2>
+    <p class="intro">I’m a quantum computing enthusiast, and my current focus is post-quantum cryptography (PQC): the public-key cryptography that has to stay secure once large quantum computers exist.</p>
+    <div class="grid">
+      <div class="q now"><span class="y">Current focus</span><h3>Post-quantum cryptography</h3><p>RSA and elliptic-curve cryptography secure most of today’s internet, and Shor’s algorithm breaks both on a large enough quantum computer. PQC rebuilds key exchange and signatures on problems believed hard even for quantum machines, like the <b>lattice problems</b> behind NIST’s ML-KEM and ML-DSA standards.</p></div>
+      <div class="q"><span class="y">Learning by building</span><h3>Quantum computing</h3><p>Certified through NPTEL in <b>Introduction to Quantum Computing: Quantum Algorithms and Qiskit</b> (2026): qubits, circuits and the algorithms that make quantum machines powerful — and dangerous to classical cryptography.</p></div>
+      <div class="q"><span class="y">Why now</span><h3>Harvest now, decrypt later</h3><p>Encrypted data captured today can be stored and decrypted once quantum hardware catches up. So the move to PQC has to happen <b>before</b> those machines arrive. That makes it an engineering problem and a business one, which is where my M.Tech in Techno-Entrepreneurship at IIT Hyderabad comes in.</p></div>
+    </div>
+  </div>
+</section>
 
-                                                <h3>~ Larry Page</h3>
-                                                <span>Believer</span>
-                                            </div>
-                                        </div>
-                            </div>
-                            <div class="single_carousel">
-                                    <div class="single_testmonial text-center">
-                                            <div class="quote">
-                                                <img src="img/testmonial/quote.svg" alt="">
-                                            </div>
-                                            <p>" Sometimes when you innovate, you make mistakes. It is best to admit them quickly,<br> and get on with improving your other innovations. "</p>
-                                            <div class="testmonial_author">
+<style>
+.pubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:40px}
+.pub{position:relative;padding:30px;border-radius:14px;border:1px solid var(--line);background:#130f29cc;backdrop-filter:blur(4px);display:flex;flex-direction:column;gap:12px}
+.pub .v{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--aur)}
+.pub .v b{font-weight:700;color:var(--ink);background:#ffffff10;padding:2px 10px;border-radius:999px}
+.pub h3{font-size:clamp(26px,2.8vw,34px)}
+.pub p{margin:0;color:var(--mute)}
+.pub .l{margin-top:auto;padding-top:8px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}
+.pub .l a{color:var(--aur)}
+.pub .who{color:var(--red)}
+</style>
+<section id="research" data-shape="stars">
+  <div class="wrap">
+    <p class="eb">Inspired by research</p>
+    <h2>Two IEEE papers, both from 2021 — one listed by the World Health Organization</h2>
+    <div class="pubs">
+      <article class="pub"><div class="v"><span>IEEE ICCCNT 2021</span><b>Peer-reviewed</b></div>
+        <h3>Music Recommendation System based on Emotion</h3>
+        <p>A recommender that reads how you feel. It combines facial emotion classification with emotion extracted from song lyrics in one engine. XGBoost beat Random Forest at 80–85% accuracy. I scoped the project and led a team of four, then presented it at the conference.</p>
+        <div class="l"><a href="https://doi.org/10.1109/ICCCNT51525.2021.9579689">DOI 10.1109/ICCCNT51525.2021.9579689 →</a></div></article>
+      <article class="pub"><div class="v"><span>IEEE WiSPNET 2021</span><b>Listed by the WHO</b></div>
+        <h3>Development of Contactless Employee Management System with Mask Detection and Body Temperature Measurement using TensorFlow</h3>
+        <p>A COVID-era workplace system that automates mask checks (TensorFlow) and body-temperature screening at entry points, replacing manual checks. I designed the end-to-end architecture with a team of four.</p>
+        <div class="l"><a href="https://doi.org/10.1109/WiSPNET51692.2021.9419418">DOI 10.1109/WiSPNET51692.2021.9419418 →</a></div></article>
+    </div>
+  </div>
+</section>
 
-                                                <h3>~ Steve Jobs (late)</h3>
-                                                <span>Innovator</span>
-                                            </div>
-                                        </div>
-                            </div>
-                            <div class="single_carousel">
-                                    <div class="single_testmonial text-center">
-                                            <div class="quote">
-                                                <img src="img/testmonial/quote.svg" alt="">
-                                            </div>
-                                            <p> <em>" If somethings is important enough, even if the odds are against you, you should do it "</em></p>
-                                            <div class="testmonial_author">
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:40px;perspective:1000px}
+.card{position:relative;padding:26px;border-radius:14px;background:linear-gradient(160deg,#221a44,#130f29);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .25s ease-out;display:flex;flex-direction:column;gap:10px}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),#45e3c422,transparent 45%);pointer-events:none}
+.card .y{font-size:13px;color:var(--aur);transform:translateZ(20px)}
+.card h3{font-size:30px;transform:translateZ(40px)}
+.card p{margin:0;color:var(--mute);font-size:15px;transform:translateZ(24px)}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;transform:translateZ(30px)}
+.card .tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:#ffffff0d}
+.card a{color:var(--aur);font-size:14px;transform:translateZ(30px)}
+.card.big{border-color:#e2472c66}
+.card.big .y{color:var(--red)}
+.feats{display:grid;gap:18px;margin-top:40px;perspective:1400px}
+.feats+.cards{margin-top:18px}
+.card.feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center;border-color:#e2472c66}
+.card.feat h3{font-size:clamp(34px,4vw,48px);margin:4px 0 10px}
+.card.feat p+p{margin-top:10px}
+.card.feat .y{color:var(--red)}
+.roles{display:flex;flex-direction:column;gap:8px;transform:translateZ(50px)}
+.roles span{padding:12px 16px;border-radius:10px;background:#ffffff0a;border-left:3px solid var(--red);font-weight:500}
+.roles span:nth-child(2n){border-color:var(--aur);margin-left:18px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:translateZ(50px)}
+.nums div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 10px;padding:16px;border-radius:10px;background:#ffffff0a}
+.nums h4{grid-column:1/-1;margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--aur)}
+.nums b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;color:var(--ink)}
+.nums span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.card.feat{grid-template-columns:1fr}}
+</style>
+<section id="projects" data-shape="wave">
+  <div class="wrap">
+    <p class="eb">Inspired by problems</p>
+    <h2>Projects, from a construction platform to the hostel laundry queue</h2>
+    <div class="feats">
+      <article class="card feat">
+        <div><span class="y">Startup · letter of intent</span><h3>Nirman.ai</h3>
+        <p>A construction site-management platform for five roles — owner, site manager, employee, customer and platform admin. All five portals are built and tested, along with the business rules, quotations and invoices, and admin controls with an audit log. A letter of intent is in place.</p>
+        <div class="tags"><span>Product</span><span>Full-stack</span><span>Role-based access</span><span>Audit log</span></div></div>
+        <div class="roles"><span>Owner</span><span>Site manager</span><span>Employee</span><span>Customer</span><span>Platform admin</span></div>
+      </article>
+      <article class="card feat">
+        <div><span class="y">Web app · free to use</span><h3>NEET prep tracker</h3>
+        <p>One site, two tracks: students pick UG or PG on entry and progress is kept separately for each. Six tabs — dashboard, syllabus tracker (tick topics, rate confidence, log revisions), practice by topic, a shuffled bank, timed mocks with real marking, and exam info, which for UG lists the chapters the NMC deleted. Every question is original, weighted to match each exam’s real chapter distribution.</p>
+        <p>Two builds: a single HTML file that runs on any static host and saves progress per browser, or a sync version with accounts on MongoDB Atlas via Vercel functions, so progress follows a student across devices. Username and password only — a one-time recovery code replaces password reset. Hashed passwords, signed tokens, rate-limited logins, 56 tests. Runs free on Atlas M0 and Vercel’s hobby tier.</p>
+        <div class="tags"><span>MongoDB Atlas</span><span>Vercel functions</span><span>Auth & security</span><span>56 tests</span></div></div>
+        <div class="nums"><div><h4>UG</h4><b>83</b><span>chapters</span><b>534</b><span>topics</span><b>301</b><span>questions</span></div><div><h4>PG</h4><b>137</b><span>chapters</span><b>800</b><span>topics</span><b>218</b><span>questions</span></div></div>
+      </article>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
 
-                                                <h3>~ Elon Musk</h3>
-                                                <span>Mastermind</span>
-                                            </div>
-                                        </div>
-                            </div>
-                            <div class="single_carousel">
-                                    <div class="single_testmonial text-center">
-                                            <div class="quote">
-                                                <img src="img/testmonial/quote.svg" alt="">
-                                            </div>
-                                            <p> <em>" Life's too short to hang out with people who aren't resourceful "</em></p>
-                                            <div class="testmonial_author">
+<style>
+.gantt{margin-top:40px}
+.axis,.row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:center}
+.axis{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ticks{position:relative;height:20px}.ticks span{position:absolute;translate:-50% 0}
+.row{padding:16px 0;border-bottom:1px solid var(--line)}
+.row h3{font-family:Manrope,sans-serif;font-size:16px;font-weight:700;line-height:1.35}
+.row p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.row .d{font-size:13px;color:var(--aur);margin:0 0 2px}
+.track{position:relative;height:14px;background:#ffffff08;border-radius:7px}
+.track i{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.track i.s{background:var(--aur)}
+.gantt.in .track i{transform:scaleX(1)}
+.key{display:flex;gap:22px;font-size:14px;color:var(--mute);margin-top:16px}
+.key b{display:inline-block;width:22px;height:8px;border-radius:4px;margin-right:8px;vertical-align:middle}
+@media(max-width:760px){.axis{display:none}.row{grid-template-columns:1fr;gap:10px}}
+</style>
+<section id="work" data-shape="helix">
+  <div class="wrap">
+    <p class="eb">Inspired by building things</p>
+    <h2>Five years running a Bahrain contractor’s back office — and shipping software on the side</h2>
+    <div class="key"><span><b style="background:var(--red)"></b>Work</span><span><b style="background:var(--aur)"></b>Study &amp; community</span></div>
+    <div class="gantt" id="gantt"></div>
+  </div>
+</section>
 
-                                                <h3>~ Jeff Bezos</h3>
-                                                <span>Emperor</span>
-                                            </div>
-                                        </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- /testimonial_area--->
-    <!-- footer start -->
-    <footer class="footer">
-        <div class="footer_top">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-6 col-md-6">
-                        <div class="socail_links">
-                            <ul>
-                                <li><a href="https://www.linkedin.com/in/pranesh-ulleri-6pi6/"> <i class="fa fa-linkedin"></i> </a></li>
-                                  <li><a href="https://www.facebook.com/pranesh.ulleri"> <i class="fa fa-facebook"></i> </a></li>
-                                <li><a href="https://twitter.com/pranesh_ulleri"> <i class="fa fa-twitter"></i> </a></li>
-                                <li><a href="https://www.instagram.com/praneshulleri/"> <i class="fa fa-instagram"></i> </a></li>
-                                <li><a href="https://www.qwiklabs.com/public_profiles/1ccc7226-07f6-436f-a5cb-36accefb0204"> <i class="fa fa-cloud"></i> </a></li>
-                                <li><a href="https://praneshulleri.wordpress.com/"> <i class="fa fa-wordpress"></i> </a></li>
-                                <li><a href="https://medium.com/@ipraneshulleri"> <i class="fa fa-medium"></i> </a></li>
-                                <li><a href="https://github.com/PraneshUlleri"> <i class="fa fa-github"></i> </a></li>
-                                <li><a href="https://www.youtube.com/channel/UCWS7iavtDNdsXQ--D0RF6mg?view_as=subscriber"> <i class="fa fa-youtube"></i> </a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<style>
+.marq{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line);background:var(--red);color:#fff;padding:14px 0}
+.marq div{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq p{margin:0;font-family:var(--serif);font-size:clamp(28px,4vw,46px);white-space:nowrap;padding-right:40px}
+.marq p i{opacity:.75}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div><p><i>Inspired by</i> Almighty ✦ Worlds ✦ Movies &amp; Series ✦ Celluloid Film ✦ People &amp; Songs ✦ People ✦&nbsp;</p><p><i>Inspired by</i> Almighty ✦ Worlds ✦ Movies &amp; Series ✦ Celluloid Film ✦ People &amp; Songs ✦ People ✦&nbsp;</p></div></div>
 
-    </footer>
-    <!--/ footer end  -->
+<style>
+#art{padding-bottom:40px}
+#art .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+#art .head p{max-width:42ch;color:var(--mute);margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#0f0c22aa;color:var(--mute);font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{position:relative;height:min(78vh,720px);min-height:360px;margin:0 calc(-1*clamp(16px,4vw,48px))}
+#ring{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#ring:active{cursor:grabbing}
+.cap{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:12px;max-width:640px;margin:0 auto;text-align:center}
+.cap h3{font-size:clamp(28px,3.4vw,40px)}
+.cap p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.arrow{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;font-size:22px}
+.arrow:hover{border-color:var(--aur);color:var(--aur)}
+.dragtip{position:absolute;top:10px;left:50%;translate:-50% 0;font-size:13px;color:var(--mute);pointer-events:none}
+#grid{display:none;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#grid figure{margin:0}#grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+#grid figcaption{font-size:14px;color:var(--mute);padding-top:6px}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(1100px,94vw);max-height:94vh}
+dialog::backdrop{background:#07051399;backdrop-filter:blur(10px)}
+dialog img{display:block;max-width:100%;max-height:min(78vh,78svh);margin:0 auto;border-radius:6px;box-shadow:0 30px 90px #000}
+dialog .meta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;flex-wrap:wrap}
+@media(max-width:600px){.stage{height:56svh;min-height:340px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*clamp(16px,4vw,48px));padding-inline:clamp(16px,4vw,48px);scrollbar-width:none}.chip{flex:none}#art .head p{font-size:15px}}
+dialog h3{font-size:34px}dialog p{margin:2px 0 0;color:var(--mute)}
+</style>
+<section id="art" data-shape="stars" tabindex="-1">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eb">Inspired by</p><h2>A gallery you can spin</h2></div>
+      <p>Kerala mural painting, clay, pencil and digital art — grouped the way they were made: by what inspired them. Drag the ring, use the arrows, or tap a piece to open it.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Chapters"></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="ring" aria-label="3D ring of artworks. Use the previous and next buttons or arrow keys to rotate."></canvas>
+    <div class="dragtip" id="ld">Loading artwork…</div>
+  </div>
+  <div class="wrap">
+    <div class="cap">
+      <button class="arrow" id="prev" aria-label="Previous artwork">←</button>
+      <div class="t" aria-live="polite"><h3 id="ct">&nbsp;</h3><p id="cm">&nbsp;</p></div>
+      <button class="arrow" id="next" aria-label="Next artwork">→</button>
+    </div>
+    <div id="grid"></div>
+  </div>
+</section>
+<dialog id="lb"><img id="lbi" alt=""><div class="meta"><div><h3 id="lbt"></h3><p id="lbm"></p></div><button class="btn" id="lbx">Close</button></div></dialog>
 
-    <!-- JS here -->
-    <script src="js/vendor/modernizr-3.5.0.min.js"></script>
-    <script src="js/vendor/jquery-1.12.4.min.js"></script>
-    <script src="js/popper.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/owl.carousel.min.js"></script>
-    <script src="js/isotope.pkgd.min.js"></script>
-    <script src="js/ajax-form.js"></script>
-    <script src="js/waypoints.min.js"></script>
-    <script src="js/jquery.counterup.min.js"></script>
-    <script src="js/imagesloaded.pkgd.min.js"></script>
-    <script src="js/scrollIt.js"></script>
-    <script src="js/jquery.scrollUp.min.js"></script>
-    <script src="js/wow.min.js"></script>
-    <script src="js/nice-select.min.js"></script>
-    <script src="js/jquery.slicknav.min.js"></script>
-    <script src="js/jquery.magnific-popup.min.js"></script>
-    <script src="js/plugins.js"></script>
-    <script src="js/gijgo.min.js"></script>
+<style>
+#film{background:#08061599}
+#film .head{max-width:640px;margin-bottom:34px}
+#film .head p:last-child{color:var(--mute)}
+.revs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:1000px){.revs{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(max-width:600px){.rev figcaption{flex-direction:column;font-size:13px}.rv .bar::after{width:32px;height:32px}}
+.rev{margin:0}
+.rv{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/4;background:#000;--p:100%}
+.rv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv .a{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.rv .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--aur);box-shadow:0 0 18px var(--aur);pointer-events:none}
+.rv .bar::after{content:"⇆";position:absolute;top:50%;left:50%;translate:-50% -50%;width:38px;height:38px;border-radius:50%;background:var(--aur);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.rv input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.rv input:focus-visible+.bar{width:4px}
+.rev figcaption{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);padding-top:8px}
+.rev figcaption b{color:var(--ink);font-weight:500}
+</style>
+<section id="film" data-shape="stars">
+  <div class="wrap">
+    <div class="head">
+      <p class="eb">Inspired by celluloid film</p>
+      <h2>Draw it light, flip it to film</h2>
+      <p>Pencil sketches made to be inverted: graphite becomes light, paper becomes shadow, like a film negative. Drag across each one to develop it.</p>
+    </div>
+    <div class="revs" id="revs"></div>
+  </div>
+</section>
 
-    <!--contact js-->
-    <script src="js/contact.js"></script>
-    <script src="js/jquery.ajaxchimp.min.js"></script>
-    <script src="js/jquery.form.js"></script>
-    <script src="js/jquery.validate.min.js"></script>
-    <script src="js/mail-script.js"></script>
+<style>
+#contact{text-align:center;padding-bottom:60px}
+#contact h2{font-size:clamp(48px,9vw,120px)}
+#contact h2 i{color:var(--aur)}
+#contact .mail{display:inline-block;margin:28px 0 8px;font-size:clamp(18px,2.6vw,28px);text-decoration-color:var(--red);text-underline-offset:6px}
+.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:34px 0 0}
+footer{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--mute);padding:24px 16px 40px}
+</style>
+<section id="contact" data-shape="galaxy">
+  <div class="wrap">
+    <p class="eb">Inspired by you?</p>
+    <h2>Let’s build it —<br><i>or paint it.</i></h2>
+    <a class="mail" href="mailto:em26mtech14015@iith.ac.in">em26mtech14015@iith.ac.in</a>
+    <div class="soc">
+      <a class="btn" href="https://www.linkedin.com/in/pranesh-ulleri-6pi6/">LinkedIn</a>
+      <a class="btn" href="https://github.com/PraneshUlleri">GitHub</a>
+      <a class="btn" href="https://www.instagram.com/praneshulleri/">Instagram</a>
+      <a class="btn" href="https://medium.com/@ipraneshulleri">Medium</a>
+      <a class="btn" href="https://www.youtube.com/channel/UCWS7iavtDNdsXQ--D0RF6mg">YouTube</a>
+      <a class="btn p" href="Pranesh_Ulleri_Resume.pdf">Résumé (PDF)</a>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Pranesh Ulleri · All artwork is original work by Pranesh Ulleri</footer>
 
-    <script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- data ---------- */
+const ART=[
+ {s:'ekadanta',t:'Ekadanta',m:'Mural sketch art',c:'Almighty',w:676,h:858},
+ {s:'anantasayana',t:'Anantasayana',m:'Mural wall painting',c:'Almighty',w:1100,h:575},
+ {s:'balaganapathy',t:'Balaganapathy',m:'Clay modeling',c:'Almighty',w:1100,h:825},
+ {s:'dawn',t:'Dawn',m:'Digital art',c:'Worlds',w:1024,h:1024},
+ {s:'worlds',t:'Worlds',m:'Sketch',c:'Worlds',w:782,h:444},
+ {s:'night',t:'Night',m:'Digital art',c:'Worlds',w:1024,h:1024},
+ {s:'vijay-master',t:'Vijay — Master',m:'Digital art · inspired by the film Master',c:'Movies & Series',w:458,h:460},
+ {s:'vijay-bigil',t:'Vijay — Bigil',m:'Digital art · inspired by the film Bigil',c:'Movies & Series',w:473,h:474},
+ {s:'ambition-x-greed',t:'Ambition × Greed',m:'Digital art · inspired by Scam 1992',c:'Movies & Series',w:552,h:549},
+ {s:'edakkad-battalion',t:'Edakkad Battalion 06',m:'Digital art · inspired by the film',c:'Movies & Series',w:549,h:549},
+ {s:'loki',t:'Loki',m:'Digital art · inspired by the series',c:'Movies & Series',w:820,h:820},
+ {s:'venilla-chandana-kinnam',t:'Venilla Chandana Kinnam',m:'Digital art · inspired by the Malayalam song',c:'People & Songs',w:1024,h:800},
+ {s:'innovation-b',t:'Innovation',m:'Invert sketch art',c:'People & Songs',w:786,h:590},
+ {s:'nritya',t:'Nritya',m:'Digital art',c:'People',w:720,h:713},
+ {s:'saha',t:'Saha',m:'Digital art · Sanskrit for “together”',c:'People',w:864,h:864},
+ {s:'atmajayi',t:'Atmajayi',m:'Digital art',c:'People',w:720,h:720}
+];
+const CH=['Almighty','Worlds','Movies & Series','Celluloid Film','People & Songs','People'];
+const REV=[
+ {a:'invert-1a',b:'invert-1b',t:'Invert study I'},
+ {a:'invert-2a',b:'invert-2b',t:'Invert study II'},
+ {a:'invert-3a',b:'invert-3b',t:'Invert study III'},
+ {a:'innovation-a',b:'innovation-b',t:'Innovation',w:1}
+];
+const JOBS=[
+ {a:2017,b:2021.5,t:'B.Tech, Computer Science & Engineering — Amrita Vishwa Vidyapeetham',d:'2017 – 2021',x:'Graduated with distinction, 8.38 CGPA.',s:1},
+ {a:2017,b:2019.95,t:'amFOSS — open-source club, Amrita',d:'2017 – 2019',x:'Android and open-source development; contributed to LibreOffice; mentor and head of visual media.',s:1},
+ {a:2019.6,b:2019.9,t:'Google Cloud Program (Google Edu, fully sponsored)',d:'Aug – Nov 2019',x:'Development, deployment and architecture on GCP; earned Associate Cloud Engineer.',s:1},
+ {a:2021.67,b:2021.99,t:'IT Intern — Bahrain Olympic Committee',d:'Sep – Dec 2021',x:'Built a structured workflow system for project delivery; ran IT for the Bahrain Olympic Academy.'},
+ {a:2021.67,b:2026.55,t:'Operations & IT Support — BK Tower Contracting W.L.L., Bahrain',d:'Sep 2021 – Jul 2026',x:'Matched manpower to construction and maintenance sites; designed a standard quotation-and-invoicing workflow that cut turnaround and improved billing accuracy; ran transactions and payroll.'},
+ {a:2022,b:2023.99,t:'Project Manager — My Market e-commerce startup',d:'Jan 2022 – Dec 2023',x:'Delivered a cross-platform MERN mobile app; led stability work that reduced crash reports; evaluated Shopify and WooCommerce integrations.'},
+ {a:2024,b:2024.24,t:'Freelance Web Developer — ESS Bahrain & HENA.ai',d:'Jan – Mar 2024',x:'Built ESS Bahrain’s website end to end, from requirements to hosting; improved HENA.ai’s UI/UX in HTML, CSS and Laravel.'},
+ {a:2026.58,b:2027.5,t:'M.Tech, Techno-Entrepreneurship — IIT Hyderabad',d:'2026 – 2027',x:'In progress.',s:1}
+];
+const PROJ=[
+ {y:'2026 · IIT Hyderabad',t:'RxWash',x:'A hostel laundry scheduler I scoped and built alone: remote slot booking, live multi-floor machine availability, cycle-progress tracking, a maintenance flag for faulty machines, and a way to ping the owner of a forgotten load.',g:['Product','Full-stack','Real-time'],big:1},
+ {y:'2026 · Case study',t:'Game theory in a pharma supply chain',x:'With a team of three, modelled Entero Healthcare’s B2B chain with Cournot and Stackelberg games, and a Battle-of-the-Sexes game for post-acquisition platform adoption, ending in side-payment recommendations.',g:['Game theory','Strategy','Healthcare'],big:1},
+ {y:'2020',t:'Sujitva Telegram bot',x:'Collected data on household waste segregation through a Telegram bot, then analysed it to suggest better local waste-management practices.',g:['Bots','Data analysis']},
+ {y:'2020',t:'Covid sentiment on X',x:'Sentiment analysis of tweets on “Covid” to read public mood during the pandemic.',g:['NLP','Sentiment']},
+ {y:'2020',t:'Text from images',x:'A native mobile app that extracts text from photos with Firebase ML Kit.',g:['Android','OCR','Firebase']}
+];
+ const SK=[
+ {n:'Quantum',c:'#b69cff',i:['Post-quantum cryptography','Quantum computing','Quantum algorithms','Qiskit','Cryptography']},
+ {n:'Business',c:'#e2472c',i:['Problem solving','Business analysis','Market research','Process optimization','Requirements','Strategy','Project management','Game theory']},
+ {n:'AI & data',c:'#45e3c4',i:['Generative AI','Prompt engineering','Machine learning','Recommenders','Computer vision','NLP','TensorFlow','XGBoost']},
+ {n:'Tech',c:'#f3eee4',i:['Python','C++','JavaScript','PHP','React Native','Flask','MERN','Laravel','MongoDB','Vercel','GCP','Git','System design']},
+ {n:'Design',c:'#f5b648',i:['Figma','Canva','Procreate','Graphic design','Mural art','Clay modeling','Digital art']}
+];
+
+/* ---------- static renders ---------- */
+$('revs').innerHTML=REV.map((r,i)=>`<figure class="rev"><div class="rv${r.w?' w':''}" id="rv${i}"><img class="b" src="art/${r.b}.jpg" alt="${esc(r.t)}, inverted" loading="lazy"><img class="a" src="art/${r.a}.jpg" alt="${esc(r.t)}, original pencil sketch" loading="lazy"><input type="range" min="0" max="100" value="100" aria-label="Reveal inverted version of ${esc(r.t)}"><span class="bar"></span></div><figcaption><b>${esc(r.t)}</b><span>sketch ⇆ inverted</span></figcaption></figure>`).join('');
+document.querySelectorAll('.rv').forEach(el=>{const inp=el.querySelector('input');inp.addEventListener('input',()=>el.style.setProperty('--p',inp.value+'%'))});
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;revIO.unobserve(e.target);if(RM){e.target.style.setProperty('--p','50%');e.target.querySelector('input').value=50;return}
+ const el=e.target,inp=el.querySelector('input');let t0=null;const go=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400),v=100-50*(1-(1-k)**3);el.style.setProperty('--p',v+'%');inp.value=v;if(k<1)requestAnimationFrame(go)};setTimeout(()=>requestAnimationFrame(go),300+[...document.querySelectorAll('.rv')].indexOf(el)*180)}),{threshold:.5});
+document.querySelectorAll('.rv').forEach(el=>revIO.observe(el));
+
+const Y0=2017,Y1=2027.5,pc=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
+$('gantt').innerHTML=`<div class="axis"><span></span><div class="ticks">${[2017,2019,2021,2023,2025,2027].map(y=>`<span style="left:${pc(y)}">${y}</span>`).join('')}</div></div>`+
+ JOBS.slice().reverse().map(j=>`<div class="row"><div><p class="d">${esc(j.d)}</p><h3>${esc(j.t)}</h3><p>${esc(j.x)}</p></div><div class="track"><i class="${j.s?'s':''}" style="left:${pc(j.a)};width:calc(${pc(j.b)} - ${pc(j.a)})"></i></div></div>`).join('');
+const gIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');gIO.disconnect()}}),{threshold:.15});gIO.observe($('gantt'));
+
+$('cards').innerHTML=PROJ.map(p=>`<article class="card${p.big?' big':''}"><span class="y">${esc(p.y)}</span><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p>${p.l?`<a href="${p.l}">Read the paper →</a>`:''}<div class="tags">${p.g.map(g=>`<span>${esc(g)}</span>`).join('')}</div></article>`).join('');
+if(!RM&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.card').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;const k=14*Math.min(1,360/r.width);c.style.transform=`rotateY(${(x-.5)*k}deg) rotateX(${(.5-y)*k}deg)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+ c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+$('groups').innerHTML=SK.map(g=>`<span style="color:${g.c}">● ${esc(g.n)}</span>`).join('');
+
+/* ---------- nav highlight ---------- */
+const navA=[...document.querySelectorAll('nav .links a')],navE=document.querySelector('nav'),mb=$('menu');
+const setMenu=o=>{navE.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''};
+mb.onclick=()=>setMenu(!navE.classList.contains('open'));
+navA.forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+addEventListener('resize',()=>{if(innerWidth>900)setMenu(false)});
+
+/* ---------- skills sphere (CSS 3D projection) ---------- */
+const sph=$('sph'),tags=SK.flatMap(g=>g.i.map(t=>({t,c:g.c})));
+sph.innerHTML=tags.map(o=>`<span style="color:${o.c}">${esc(o.t)}</span>`).join('');
+const sEls=[...sph.children],P=tags.map((_,i)=>{const n=tags.length,y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]});
+let sAx=.004,sAy=.006,sOn=false;
+sph.addEventListener('pointermove',e=>{const r=sph.getBoundingClientRect();sAy=((e.clientX-r.left)/r.width-.5)*.04;sAx=-((e.clientY-r.top)/r.height-.5)*.04});
+sph.addEventListener('pointerleave',()=>{sAx=.004;sAy=.006});
+new IntersectionObserver(es=>{sOn=es[0].isIntersecting}).observe(sph);
+function sphTick(){if(sOn){const R=Math.min(sph.clientWidth,sph.clientHeight)*.42,cx=Math.cos(sAx),sx=Math.sin(sAx),cy=Math.cos(sAy),sy=Math.sin(sAy);
+ P.forEach((p,i)=>{let[x,y,z]=p;let y2=y*cx-z*sx,z2=y*sx+z*cx;let x2=x*cy+z2*sy,z3=-x*sy+z2*cy;p[0]=x2;p[1]=y2;p[2]=z3;const s=(z3+2)/3;sEls[i].style.transform=`translate(-50%,-50%) translate3d(${(x2*R).toFixed(1)}px,${(y2*R).toFixed(1)}px,0) scale(${s.toFixed(3)})`;sEls[i].style.opacity=(.25+.75*(z3+1)/2).toFixed(2);sEls[i].style.zIndex=Math.round(z3*100)+100})}
+ requestAnimationFrame(sphTick)}
+if(RM){sAx=sAy=0;sOn=true;sphTick();sOn=false}else sphTick();
+
+/* ---------- chips ---------- */
+$('chips').innerHTML=CH.map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+const chips=[...document.querySelectorAll('.chip')];
+
+/* ---------- lightbox ---------- */
+const lb=$('lb');
+function openArt(i){const a=ART[i];$('lbi').src=`art/${a.s}.jpg`;$('lbi').alt=a.t;$('lbt').textContent=a.t;$('lbm').textContent=a.m+' · Inspired by '+a.c;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}
+$('lbx').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+addEventListener('claude:export',e=>e.detail.setRows('#ct',ART.map(a=>({Title:a.t,Medium:a.m,Chapter:a.c}))));
+
+function gridFallback(){$('stage').style.display='none';document.querySelector('.cap').style.display='none';const g=$('grid');g.style.display='grid';
+ g.innerHTML=ART.map((a,i)=>`<figure><img src="art/${a.s}.jpg" alt="${esc(a.t)}" loading="lazy" data-i="${i}"><figcaption>${esc(a.t)} · ${esc(a.m)}</figcaption></figure>`).join('');
+ g.addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null)openArt(+i)});
+ chips.forEach(c=>c.onclick=()=>{if(c.dataset.c==='Celluloid Film')return $('film').scrollIntoView();const i=ART.findIndex(a=>a.c===c.dataset.c);g.children[i]?.scrollIntoView({block:'center'})})}
+
+if(!window.THREE){gridFallback()}else{
+/* ---------- background particle world ---------- */
+const bgC=$('bg');let ren;
+try{ren=new THREE.WebGLRenderer({canvas:bgC,alpha:true,antialias:false,powerPreference:'high-performance'})}catch(e){ren=null}
+if(ren){
+ ren.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.5:1.75));
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,200);cam.position.z=30;
+ const coarse=matchMedia('(pointer:coarse)').matches,N=innerWidth<700?2400:(coarse||innerWidth<1100)?3600:5600,rnd=Math.random;
+ const fib=(i,n,r)=>{const y=1-2*(i+.5)/n,q=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*q*r,y*r,Math.sin(a)*q*r]};
+ const K=Math.floor(N*.7);
+ const gen={
+  planet:i=>{if(i<K)return fib(i,K,6);const a=rnd()*6.2832,r=9+(rnd()-.5)*.5,x=Math.cos(a)*r,z=Math.sin(a)*r,t=i%2?.9:-.9;return[x*Math.cos(t*.6),z*Math.sin(t)+x*Math.sin(t*.6)*.4,z*Math.cos(t)]},
+  stars:()=>[(rnd()-.5)*70,(rnd()-.5)*44,(rnd()-.5)*40-6],
+  helix:i=>{const u=i/N,a=u*Math.PI*9,x=(u-.5)*40;if(i%7==0){const k=rnd();return[x,Math.cos(a)*3.6*(1-2*k),Math.sin(a)*3.6*(1-2*k)]}const s=i%2?Math.PI:0;return[x+(rnd()-.5)*.3,Math.cos(a+s)*3.6+(rnd()-.5)*.35,Math.sin(a+s)*3.6+(rnd()-.5)*.35]},
+  wave:i=>{const C=Math.round(Math.sqrt(N*2.4)),R=Math.ceil(N/C),c=i%C,r=Math.floor(i/C),x=(c/C-.5)*56,z=(r/R-.5)*26;return[x,Math.sin(x*.32)*1.8+Math.cos(z*.45)*1.3-2,z]},
+  lattice:i=>{const M=Math.round(Math.cbrt(N/1.6)),a=i%M,b=Math.floor(i/M)%M,c=Math.floor(i/(M*M)),L=Math.ceil(N/(M*M)),s=34/M;return[(a-M/2)*s+(b%2)*s*.35+(rnd()-.5)*.25,(b-M/2)*s*.62+(rnd()-.5)*.25,(c-L/2)*s*1.3+(rnd()-.5)*.25]},
+  galaxy:i=>{const arm=i%3,d=rnd()**.7*15,a=d*.5+arm*2.094+(rnd()-.5)*.5;return[Math.cos(a)*d,(rnd()-.5)*(1.6-d*.07),Math.sin(a)*d]}
+ };
+ const T={};for(const k in gen){const f=new Float32Array(N*3);for(let i=0;i<N;i++){const p=gen[k](i);f[i*3]=p[0];f[i*3+1]=p[1];f[i*3+2]=p[2]}T[k]=f}
+ const pos=new Float32Array(T.planet),col=new Float32Array(N*3);
+ const pal=[[.95,.93,.89],[.89,.28,.17],[.27,.89,.77]];
+ for(let i=0;i<N;i++){const r=rnd(),c=pal[r<.68?0:r<.86?1:2],b=.6+rnd()*.4;col[i*3]=c[0]*b;col[i*3+1]=c[1]*b;col[i*3+2]=c[2]*b}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const sc=document.createElement('canvas');sc.width=sc.height=64;const sx=sc.getContext('2d'),gr=sx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#fff');gr.addColorStop(.25,'rgba(255,255,255,.8)');gr.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=gr;sx.fillRect(0,0,64,64);
+ const mat=new THREE.PointsMaterial({size:.22,map:new THREE.CanvasTexture(sc),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:1});
+ const grp=new THREE.Group(),pts=new THREE.Points(geo,mat);grp.add(pts);scene.add(grp);
+ // wireframe "engineer" shell around the planet
+ const shell=new THREE.Group(),lm=new THREE.LineBasicMaterial({color:0xb69cff,transparent:true,opacity:.5});shell.material=lm;
+ const circ=(rot)=>{const g=new THREE.BufferGeometry().setFromPoints(Array.from({length:97},(_,i)=>{const a=i/96*6.2832;return new THREE.Vector3(Math.cos(a)*6.9,0,Math.sin(a)*6.9)}));const l=new THREE.Line(g,lm);l.rotation.set(...rot);shell.add(l)};
+ circ([0,0,0]);circ([Math.PI/2,0,0]);circ([Math.PI/2,0,Math.PI/2]);
+ shell.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-8.2,0),new THREE.Vector3(0,8.2,0)]),lm));
+ const am=new THREE.MeshBasicMaterial({color:0x45e3c4,transparent:true,opacity:1}),arrow=new THREE.Group();
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,6.2,8),am);shaft.position.y=3.1;const tip=new THREE.Mesh(new THREE.ConeGeometry(.32,.9,16),am);tip.position.y=6.6;arrow.add(shaft,tip);shell.add(arrow);
+ const lbl=(t,y)=>{const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');x.fillStyle='#f3eee4';x.font='italic 44px Georgia,serif';x.textAlign='center';x.fillText(t,64,46);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sp.scale.set(2.4,1.2,1);sp.position.y=y;sp.material.userData.l=1;shell.add(sp);return sp};
+ const L0=lbl('|0⟩',9.3),L1=lbl('|1⟩',-9.3);grp.add(shell);
+ let shape='planet',half=14;
+ const pose=()=>{const wd=innerWidth>900;return{planet:{x:wd?half*.42:0,y:wd?0:5.4,s:wd?1:Math.min(.62,half/10),rx:.18,o:wd?.85:.75,w:wd?.55:.45},lattice:{x:0,rx:.3,o:.4,w:0},stars:{x:0,rx:0,o:.55,w:0},helix:{x:0,rx:.35,o:.32,w:0},wave:{x:0,rx:.0,o:.35,w:0},galaxy:{x:0,rx:.75,o:.8,w:0}}[shape]};
+ function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();half=Math.tan(25*Math.PI/180)*30*cam.aspect}
+ size();addEventListener('resize',size);
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ const secs=[...document.querySelectorAll('section[data-shape]')];
+ const sIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){shape=e.target.dataset.shape;const id=e.target.id;navA.forEach(a=>a.classList.toggle('on',a.hash==='#'+id||(id==='film'&&a.hash==='#art')))}}),{rootMargin:'-45% 0px -50% 0px'});
+ secs.forEach(s=>sIO.observe(s));
+ {const p0=pose();grp.position.set(p0.x,p0.y||0,0);grp.scale.setScalar(p0.s||1);grp.rotation.x=p0.rx;mat.opacity=p0.o;lm.opacity=p0.w}
+ let t=0;
+ function tick(){t+=.016;const tg=T[shape],p=pose(),k=RM?1:.045;
+  for(let i=0;i<N*3;i++)pos[i]+=(tg[i]-pos[i])*k;
+  if(shape==='wave'&&!RM)for(let i=0;i<N;i++)pos[i*3+1]+=Math.sin(t*1.4+pos[i*3]*.3)*.02;
+  geo.attributes.position.needsUpdate=true;
+  grp.position.x+=(p.x-grp.position.x)*.05;grp.position.y+=((p.y||0)-grp.position.y)*.05;const gs=grp.scale.x+((p.s||1)-grp.scale.x)*.05;grp.scale.setScalar(gs);grp.rotation.x+=(p.rx-grp.rotation.x)*.05;
+  if(!RM){grp.rotation.y+=shape==='helix'||shape==='wave'||shape==='lattice'?.0008:.0022;const th=1.05+Math.sin(t*.5)*.5;arrow.rotation.set(0,t*.9,0);arrow.rotation.z=th}
+  mat.opacity+=(p.o-mat.opacity)*.05;lm.opacity+=(p.w-lm.opacity)*.06;am.opacity=Math.min(1,lm.opacity*2);L0.material.opacity=L1.material.opacity=Math.min(1,lm.opacity*2);shell.visible=lm.opacity>.01;
+  cam.position.x+=(mx*3-cam.position.x)*.04;cam.position.y+=(-my*2-cam.position.y)*.04;cam.lookAt(0,0,0);
+  ren.render(scene,cam);requestAnimationFrame(tick)}
+ tick();requestAnimationFrame(()=>bgC.classList.add('on'));
+}
+
+/* ---------- 3D gallery ring ---------- */
+const G=$('ring');let gR;
+try{gR=new THREE.WebGLRenderer({canvas:G,antialias:true,alpha:true})}catch(e){gR=null}
+if(!gR)gridFallback();else{
+ gR.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.75:2));gR.outputEncoding=THREE.sRGBEncoding;
+ const gS=new THREE.Scene(),gC=new THREE.PerspectiveCamera(38,1,.1,200),ring=new THREE.Group();gS.add(ring);
+ const n=ART.length,step=Math.PI*2/n,RAD=n*4.7/(Math.PI*2),ldr=new THREE.TextureLoader();let loaded=0;
+ const meshes=ART.map((a,i)=>{const asp=a.w/a.h;let h=3,w=h*asp;if(w>4.4){w=4.4;h=w/asp}
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:0x222222}));
+  ldr.load(`art/${a.s}.jpg`,tx=>{tx.encoding=THREE.sRGBEncoding;tx.anisotropy=gR.capabilities.getMaxAnisotropy();m.material.map=tx;m.material.needsUpdate=true;loaded++;$('ld').textContent=loaded<n?`Loading artwork ${loaded}/${n}`:'Drag to spin · tap to open';});
+  const fr=new THREE.Mesh(new THREE.PlaneGeometry(w+.14,h+.14),new THREE.MeshBasicMaterial({color:0xe2472c,transparent:true,opacity:0}));fr.position.z=-.02;m.add(fr);m.userData={i,fr};
+  const th=i*step;m.position.set(Math.sin(th)*RAD,0,Math.cos(th)*RAD);m.rotation.y=th;ring.add(m);return m});
+ // floor reflection glow
+ const disc=new THREE.Mesh(new THREE.RingGeometry(RAD-.2,RAD+.2,128),new THREE.MeshBasicMaterial({color:0x45e3c4,transparent:true,opacity:.18,side:THREE.DoubleSide}));disc.rotation.x=-Math.PI/2;disc.position.y=-2.4;ring.add(disc);
+ function gSize(){const w=G.clientWidth,h=G.clientHeight;gR.setSize(w,h,false);gC.aspect=w/h;gC.updateProjectionMatrix();const d=RAD+Math.max(8.5,5.4/(.69*gC.aspect));if(gC.aspect<1.1){gC.position.set(0,.5,d);gC.lookAt(0,-.1,RAD)}else{gC.position.set(0,1.2,d);gC.lookAt(0,-.3,RAD-5)}}
+ gSize();new ResizeObserver(gSize).observe(G);
+ let cur=0,tgt=0,vel=0,drag=false,lx=0,moved=0,last=performance.now(),front=-1,vis=false;
+ const wrap=v=>((v%n)+n)%n;
+ function setFront(f){if(f===front)return;front=f;const a=ART[f];$('ct').textContent=a.t;$('cm').textContent=`${a.m} · ${f+1} of ${n}`;chips.forEach(c=>c.classList.toggle('on',c.dataset.c===a.c))}
+ const go=d=>{tgt=Math.round(tgt)+d;last=performance.now()};
+ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+ $('art').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}if(e.key==='ArrowRight'){go(1);e.preventDefault()}});
+ chips.forEach(c=>c.onclick=()=>{if(c.dataset.c==='Celluloid Film')return $('film').scrollIntoView();const i=ART.findIndex(a=>a.c===c.dataset.c);let d=i-wrap(Math.round(tgt));if(d>n/2)d-=n;if(d<-n/2)d+=n;tgt=Math.round(tgt)+d;last=performance.now()});
+ G.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0;vel=0;G.setPointerCapture(e.pointerId)});
+ G.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);const k=dx/(G.clientWidth/3.2);cur-=k;tgt=cur;vel=-k});
+ const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+ G.addEventListener('pointerup',e=>{if(!drag)return;drag=false;last=performance.now();
+  if(moved<6){const r=G.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,gC);const hit=ray.intersectObjects(meshes,false)[0];
+   if(hit){const i=hit.object.userData.i;if(i===front)openArt(i);else{let d=i-wrap(Math.round(cur));if(d>n/2)d-=n;if(d<-n/2)d+=n;tgt=Math.round(cur)+d}}return}
+  tgt=Math.round(cur+vel*10)});
+ G.addEventListener('pointercancel',()=>{drag=false;tgt=Math.round(cur)});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(G);
+ let gt=0;setFront(0);
+ function gTick(){requestAnimationFrame(gTick);if(!vis)return;gt+=.016;
+  if(!drag){if(!RM&&performance.now()-last>5000){tgt=Math.round(tgt)+1;last=performance.now()}cur+=(tgt-cur)*(RM?1:.075)}
+  ring.rotation.y=-cur*step;
+  meshes.forEach((m,i)=>{let d=i-cur;d=((d%n)+n+n/2)%n-n/2;const s=Math.max(0,1-Math.abs(d)*.42);m.material.color.setScalar(.28+.72*s);const sc=1+.12*s;m.scale.set(sc,sc,1);m.position.y=RM?0:Math.sin(gt*.9+i)*.1;m.userData.fr.material.opacity=s>.8?(s-.8)*5:0});
+  setFront(wrap(Math.round(cur)));gR.render(gS,gC)}
+ gTick();
+}
+}
+}
+</script>
 </body>
-
 </html>
